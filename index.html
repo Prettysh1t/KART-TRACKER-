@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>STARKERS | Telemetry Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">
+                <h1>STARKERS</h1>
+                <p>MOTORSPORTS TELEMETRY</p>
+            </div>
+
+            <div class="live-status">
+                <span class="live-dot"></span>
+                LIVE SESSION
+            </div>
+        </header>
+
+
+        <!-- SESSION DETAILS -->
+        <section class="session-info">
+
+            <div>
+                <p>SESSION</p>
+                <h3>Track Testing</h3>
+            </div>
+
+            <div>
+                <p>KART STATUS</p>
+                <h3 id="kart-status">Waiting for data</h3>
+            </div>
+
+            <div>
+                <p>NETWORK</p>
+                <h3 id="network-status">--</h3>
+            </div>
+
+        </section>
+
+
+        <!-- MAIN TELEMETRY -->
+        <section class="telemetry-grid">
+
+            <div class="card">
+                <p>CURRENT SPEED</p>
+                <h2 id="current-speed">--</h2>
+                <span>km/h</span>
+            </div>
+
+            <div class="card">
+                <p>TOP SPEED</p>
+                <h2 id="top-speed">--</h2>
+                <span>km/h</span>
+            </div>
+
+            <div class="card">
+                <p>LATERAL G-FORCE</p>
+                <h2 id="lateral-g">--</h2>
+                <span>G</span>
+            </div>
+
+            <div class="card">
+                <p>LONGITUDINAL G-FORCE</p>
+                <h2 id="longitudinal-g">--</h2>
+                <span>G</span>
+            </div>
+
+            <div class="card">
+                <p>LAP TIME</p>
+                <h2 id="lap-time">--:--</h2>
+                <span>Minutes : Seconds</span>
+            </div>
+
+        </section>
+
+
+        <!-- GPS SECTION -->
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>GPS & NAVIGATION</h2>
+                <span class="purple-label">LIVE LOCATION</span>
+            </div>
+
+            <div class="gps-container">
+
+                <div id="map">
+                    <h3>GPS MAP</h3>
+                    <p>Waiting for GPS connection...</p>
+                </div>
+
+                <div class="gps-details">
+
+                    <div>
+                        <p>LATITUDE</p>
+                        <h3 id="latitude">--</h3>
+                    </div>
+
+                    <div>
+                        <p>LONGITUDE</p>
+                        <h3 id="longitude">--</h3>
+                    </div>
+
+                    <div>
+                        <p>GPS STATUS</p>
+                        <h3 id="gps-status">Waiting</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PERFORMANCE ANALYSIS -->
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>PERFORMANCE ANALYSIS</h2>
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+                    <h3>SPEED ANALYSIS</h3>
+                    <canvas id="speed-chart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>G-FORCE ANALYSIS</h3>
+                    <canvas id="gforce-chart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LAP INFORMATION -->
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>LAP INFORMATION</h2>
+            </div>
+
+            <div class="lap-card">
+
+                <div>
+                    <p>CURRENT LAP</p>
+                    <h2 id="lap-number">--</h2>
+                </div>
+
+                <div>
+                    <p>BEST LAP</p>
+                    <h2 id="best-lap">--:--</h2>
+                </div>
+
+                <div>
+                    <p>PREVIOUS LAP</p>
+                    <h2 id="previous-lap">--:--</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXCEL DATA -->
+        <!-- EXCEL DATA -->
+<section class="section sheets-section">
+
+    <div>
+        <h2>TELEMETRY DATA</h2>
+        <p>View complete recorded kart performance data.</p>
+    </div>
+
+    <!-- BOTH BUTTONS -->
+    <div class="excel-actions">
+
+        <button id="excel-button" type="button">
+            VIEW EXCEL DATA
+        </button>
+
+        <a href="telemetry.xlsx"
+           id="download-excel"
+           download="STARKERS_Telemetry.xlsx">
+            DOWNLOAD EXCEL
+        </a>
+
+    </div>
+
+    <!-- EXCEL WILL APPEAR HERE -->
+    <div id="excel-preview" hidden></div>
+
+</section>
+    DOWNLOAD EXCEL
+</a>
+    OPEN EXCEL DATA
+</button>
+
+<div id="excel-preview" hidden></div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>STARKERS MOTORSPORTS | TELEMETRY SYSTEM</p>
+            <p>ENGINEERED TO RACE.</p>
+        </footer>
+
+    </div>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
